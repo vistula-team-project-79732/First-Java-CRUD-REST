@@ -64,6 +64,12 @@ The data is stored in memory, so it is reset every time the application restarts
 | GET    | `/api/info`                   | Application information (no authentication)    | 200 OK           |              |
 | GET    | `/api/customers/statistics`   | Customer statistics (added by partner via PR)  | 200 OK           |              |
 
+Example statistics response:
+
+```json
+{"totalCustomers":3,"contributorStudentId":"79730"}
+```
+
 Errors are returned as JSON:
 
 ```json
@@ -131,5 +137,5 @@ Screenshots of the tests are stored in the [`doc`](doc) directory:
 
 ## Team collaboration (Pull Requests)
 
-- Partner's contribution to this repository (statistics endpoint): _link will be added after merge_
+- Partner's contribution to this repository (statistics endpoint by Sudenaz Çetinkaya, 79730): https://github.com/vistula-team-project-79732/First-Java-CRUD-REST/pull/1
 - My contribution to the partner's repository: _link will be added after merge_
