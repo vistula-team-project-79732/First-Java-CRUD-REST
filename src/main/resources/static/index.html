@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>First-Java-CRUD-REST - Customers</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; color: #222; }
+        table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+        th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+        th { background: #f2f2f2; }
+        form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        input { padding: 6px; }
+        button { padding: 6px 12px; cursor: pointer; }
+        #message { margin-top: 10px; color: #b00020; }
+    </style>
+</head>
+<body>
+<h1>Customers</h1>
+<p id="info"></p>
+
+<form id="customer-form">
+    <input type="hidden" id="id">
+    <input id="firstName" placeholder="First name" required>
+    <input id="lastName" placeholder="Last name" required>
+    <input id="email" type="email" placeholder="Email" required>
+    <button type="submit" id="save">Add customer</button>
+    <button type="button" id="cancel" hidden>Cancel edit</button>
+</form>
+
+<form id="filter-form">
+    <input id="filter" placeholder="Filter by name">
+    <button type="submit">Filter</button>
+</form>
+
+<div id="message"></div>
+
+<table>
+    <thead><tr><th>ID</th><th>First name</th><th>Last name</th><th>Email</th><th>Actions</th></tr></thead>
+    <tbody id="rows"></tbody>
+</table>
+
+<script>
+    const api = '/api/customers';
+    const $ = id => document.getElementById(id);
+
+    async function load() {
+        const name = $('filter').value.trim();
+        const response = await fetch(name ? api + '?name=' + encodeURIComponent(name) : api);
+        const customers = await response.json();
+        $('rows').innerHTML = '';
+        for (const c of customers) {
+            const row = document.createElement('tr');
+            for (const value of [c.id, c.firstName, c.lastName, c.email]) {
+                const cell = document.createElement('td');
+                cell.textContent = value;
+                row.appendChild(cell);
+            }
+            const actions = document.createElement('td');
+            const edit = document.createElement('button');
+            edit.textContent = 'Edit';
+            edit.onclick = () => startEdit(c);
+            const remove = document.createElement('button');
+            remove.textContent = 'Delete';
+            remove.onclick = () => removeCustomer(c.id);
+            actions.append(edit, ' ', remove);
+            row.appendChild(actions);
+            $('rows').appendChild(row);
+        }
+    }
+
+    function startEdit(c) {
+        $('id').value = c.id;
+        $('firstName').value = c.firstName;
+        $('lastName').value = c.lastName;
+        $('email').value = c.email;
+        $('save').textContent = 'Save changes';
+        $('cancel').hidden = false;
+    }
+
+    function resetForm() {
+        $('customer-form').reset();
+        $('id').value = '';
+        $('save').textContent = 'Add customer';
+        $('cancel').hidden = true;
+    }
+
+    async function removeCustomer(id) {
+        await fetch(api + '/' + id, { method: 'DELETE' });
+        load();
+    }
+
+    $('customer-form').onsubmit = async event => {
+        event.preventDefault();
+        const id = $('id').value;
+        const body = { firstName: $('firstName').value, lastName: $('lastName').value, email: $('email').value };
+        const response = await fetch(id ? api + '/' + id : api, {
+            method: id ? 'PUT' : 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
+        if (!response.ok) {
+            const error = await response.json();
+            $('message').textContent = error.message + (error.details.length ? ': ' + error.details.join(', ') : '');
+            return;
+        }
+        $('message').textContent = '';
+        resetForm();
+        load();
+    };
+
+    $('cancel').onclick = resetForm;
+    $('filter-form').onsubmit = event => { event.preventDefault(); load(); };
+
+    fetch('/api/info').then(r => r.json()).then(i => {
+        $('info').textContent = i.applicationName + ' v' + i.version + ' - student ID ' + i.studentId;
+    });
+    load();
+</script>
+</body>
+</html>
