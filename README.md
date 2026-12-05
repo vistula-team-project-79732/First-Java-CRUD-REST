@@ -2,7 +2,9 @@
 
 A Spring Boot CRUD application for managing customers. All operations are available through a JSON REST API and through a simple web page (`http://localhost:8080/`). The web page and the REST API use the same application data.
 
+- **Author:** Salih Efe Öztürk
 - **Student ID:** 79732
+- **Teammate:** Sudenaz Çetinkaya (79730)
 - **Application name:** First-Java-CRUD-REST
 - **Version:** 1.0.0
 
