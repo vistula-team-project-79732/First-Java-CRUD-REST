@@ -140,4 +140,4 @@ Screenshots of the tests are stored in the [`doc`](doc) directory:
 ## Team collaboration (Pull Requests)
 
 - Partner's contribution to this repository (statistics endpoint by Sudenaz Çetinkaya, 79730): https://github.com/vistula-team-project-79732/First-Java-CRUD-REST/pull/1
-- My contribution to the partner's repository: _link will be added after merge_
+- My contribution to the partner's repository (statistics endpoint, 79732): https://github.com/naz79730/First-Java-CRUD-REST/pull/2
